@@ -81,3 +81,13 @@ test('preço do litro aceita ponto como decimal', () => {
   assert.equal(C.parsePrice('5.899'), 5.899);
   assert.ok(Number.isNaN(C.parsePrice('')));
 });
+test('vírgula automática: os dígitos entram pelos centavos', () => {
+  assert.equal(C.maskMoney('1'), '0,01');
+  assert.equal(C.maskMoney('589'), '5,89');
+  assert.equal(C.maskMoney('0,589'), '5,89');
+  assert.equal(C.maskMoney('18000'), '180,00');
+  assert.equal(C.maskMoney('123450'), '1.234,50');
+  assert.equal(C.maskMoney('0,0'), '');
+  assert.equal(C.maskMoney('abc'), '');
+  assert.equal(C.parseNumber(C.maskMoney('123450')), 1234.5);
+});

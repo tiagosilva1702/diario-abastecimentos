@@ -14,6 +14,12 @@
     return parseNumber(s.includes(',') ? s : s.replace('.', ','));
   }
 
+  // Os dígitos entram pelos centavos: "589" vira "5,89".
+  function maskMoney(text) {
+    const cents = Number(String(text).replace(/\D/g, ''));
+    return cents ? (cents / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '';
+  }
+
   function sortFills(fills) {
     return [...fills].sort((a, b) => a.date.localeCompare(b.date) || a.odometer - b.odometer);
   }
@@ -128,7 +134,7 @@
     return { liters, total, perPerson: total / people };
   }
 
-  const Calc = { parseNumber, parsePrice, litersFrom, sortFills, validateFill, segments, summary, monthlySpend, fuelStats, bestFuel, tripCost };
+  const Calc = { maskMoney, parseNumber, parsePrice, litersFrom, sortFills, validateFill, segments, summary, monthlySpend, fuelStats, bestFuel, tripCost };
   globalThis.Calc = Calc;
   if (typeof module !== 'undefined') module.exports = Calc;
 })();

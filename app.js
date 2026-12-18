@@ -3,6 +3,7 @@
   const money = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const num = (n, digits = 1) => n.toLocaleString('pt-BR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
   const plain = n => String(n).replace('.', ',');
+  const masked = n => Calc.maskMoney(String(Math.round(n * 100)));
   const brDate = iso => iso.split('-').reverse().join('/');
   const today = () => {
     const d = new Date();
@@ -182,14 +183,20 @@
     resetForm();
     editing = fill.id;
     for (const name of ['date', 'fuel']) form.elements[name].value = fill[name];
-    for (const name of ['odometer', 'liters', 'total']) form.elements[name].value = plain(fill[name]);
+    for (const name of ['odometer', 'liters']) form.elements[name].value = plain(fill[name]);
+    form.elements.total.value = masked(fill.total);
     form.elements.full.checked = fill.full;
     // O preço não é guardado: é recuperado do valor pago e dos litros.
-    form.elements.price.value = plain(Math.round((fill.total / fill.liters) * 1000) / 1000);
+    form.elements.price.value = masked(fill.total / fill.liters);
     $('#form-title').textContent = 'Editar abastecimento';
     $('#cancel-edit').hidden = false;
     say('');
     show('abastecer');
+  }
+
+  // Registrado antes dos demais ouvintes, para que os cálculos já leiam o valor com vírgula.
+  for (const input of [form.elements.total, form.elements.price, trip.elements.price, $('#price-gas'), $('#price-eth')]) {
+    input.addEventListener('input', () => { input.value = Calc.maskMoney(input.value); });
   }
 
   form.addEventListener('input', event => {

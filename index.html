@@ -34,8 +34,8 @@
       <h2>Etanol ou gasolina?</h2>
       <p id="fuel-stats"></p>
       <div class="row">
-        <label>Preço da gasolina hoje (R$/l)<input id="price-gas" inputmode="decimal"></label>
-        <label>Preço do etanol hoje (R$/l)<input id="price-eth" inputmode="decimal"></label>
+        <label>Preço da gasolina hoje (R$/l)<input id="price-gas" inputmode="numeric" placeholder="0,00"></label>
+        <label>Preço do etanol hoje (R$/l)<input id="price-eth" inputmode="numeric" placeholder="0,00"></label>
       </div>
       <p id="best-fuel" class="result"></p>
     </section>
@@ -48,8 +48,8 @@
         <label>Combustível
           <select name="fuel"><option value="gasolina">Gasolina</option><option value="etanol">Etanol</option></select>
         </label>
-        <label>Valor pago (R$)<input name="total" inputmode="decimal"></label>
-        <label>Preço do litro no dia (R$/l)<input name="price" inputmode="decimal"></label>
+        <label>Valor pago (R$)<input name="total" inputmode="numeric" placeholder="0,00"></label>
+        <label>Preço do litro no dia (R$/l)<input name="price" inputmode="numeric" placeholder="0,00"></label>
         <label>Litros<input name="liters" readonly tabindex="-1" placeholder="calculado pelo preço"></label>
         <label class="check"><input type="checkbox" name="full"> Enchi o tanque</label>
         <ul id="form-errors" class="errors" role="alert"></ul>
@@ -66,7 +66,7 @@
         <label>Pessoas<input name="people" inputmode="numeric" value="1"></label>
         <label>Pedágio total (R$)<input name="toll" inputmode="decimal" placeholder="0"></label>
         <label>Consumo do carro (km/l)<input name="kmPerLiter" inputmode="decimal"></label>
-        <label>Preço do litro (R$)<input name="price" inputmode="decimal"></label>
+        <label>Preço do litro (R$)<input name="price" inputmode="numeric" placeholder="0,00"></label>
       </form>
       <p id="trip-result" class="result"></p>
     </section>

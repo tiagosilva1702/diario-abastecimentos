@@ -34,8 +34,10 @@ test('resumo', () => {
 test('6 meses', () => {
   const m = C.monthlySpend(base, '2026-12-17');
   assert.equal(m.length, 6);
-  assert.deepEqual(m[0], { month: '2026-07', total: 0 });
-  assert.deepEqual(m.slice(-2), [{ month: '2026-11', total: 300 }, { month: '2026-12', total: 240 }]);
+  assert.deepEqual(m.slice(0, 2), [{ month: '2026-12', total: 240 }, { month: '2026-11', total: 300 }]);
+  assert.deepEqual(m[5], { month: '2026-07', total: 0 });
+  assert.deepEqual(C.monthlySpend([], '2027-02-01').map(x => x.month),
+    ['2027-02', '2027-01', '2026-12', '2026-11', '2026-10', '2026-09']);
 });
 test('combustível é o que estava no tanque', () => {
   const mix = [f('2026-11-01', 1000, 40, 160, true, 'etanol'), f('2026-11-09', 1280, 40, 240)];

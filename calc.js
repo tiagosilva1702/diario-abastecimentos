@@ -8,6 +8,12 @@
     return /^\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
   }
 
+  // Preço por litro não tem milhar: o ponto é sempre decimal ("5.899").
+  function parsePrice(text) {
+    const s = String(text);
+    return parseNumber(s.includes(',') ? s : s.replace('.', ','));
+  }
+
   function sortFills(fills) {
     return [...fills].sort((a, b) => a.date.localeCompare(b.date) || a.odometer - b.odometer);
   }
@@ -110,6 +116,10 @@
     return { fuel: costEtanol < costGasolina ? 'etanol' : 'gasolina', costGasolina, costEtanol };
   }
 
+  function litersFrom(total, price) {
+    return positive(total) && positive(price) ? Math.round((total / price) * 1000) / 1000 : null;
+  }
+
   function tripCost({ km, roundTrip, people, toll, kmPerLiter, price }) {
     if (!positive(km) || !positive(kmPerLiter) || !positive(price) ||
         !Number.isInteger(people) || people < 1 || !Number.isFinite(toll) || toll < 0) return null;
@@ -118,7 +128,7 @@
     return { liters, total, perPerson: total / people };
   }
 
-  const Calc = { parseNumber, sortFills, validateFill, segments, summary, monthlySpend, fuelStats, bestFuel, tripCost };
+  const Calc = { parseNumber, parsePrice, litersFrom, sortFills, validateFill, segments, summary, monthlySpend, fuelStats, bestFuel, tripCost };
   globalThis.Calc = Calc;
   if (typeof module !== 'undefined') module.exports = Calc;
 })();

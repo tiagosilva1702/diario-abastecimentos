@@ -22,6 +22,7 @@
   let editing = null;
   let consumptionEdited = false;
   let dateEdited = false; // enquanto for falso, a data acompanha o dia de hoje
+  let litersAuto = false; // o campo Litros foi preenchido pelo cálculo
 
   const form = $('#fill-form');
   const trip = $('#trip-form');
@@ -105,7 +106,7 @@
     const stats = Calc.fuelStats(fills);
     const describe = (label, s) => label + ': ' + (s ? num(s.kmPerLiter) + ' km/l' : 'ainda sem medição');
     $('#fuel-stats').textContent = describe('Gasolina', stats.gasolina) + ' · ' + describe('Etanol', stats.etanol);
-    const best = Calc.bestFuel(stats, Calc.parseNumber($('#price-gas').value), Calc.parseNumber($('#price-eth').value));
+    const best = Calc.bestFuel(stats, Calc.parsePrice($('#price-gas').value), Calc.parsePrice($('#price-eth').value));
     let text = '';
     if (!stats.gasolina || !stats.etanol) {
       text = 'Para comparar, encha o tanque duas vezes seguidas com o mesmo combustível, para cada um dos dois.';
@@ -126,7 +127,7 @@
       people: Calc.parseNumber(field('people').value),
       toll: field('toll').value.trim() ? Calc.parseNumber(field('toll').value) : 0,
       kmPerLiter: Calc.parseNumber(field('kmPerLiter').value),
-      price: Calc.parseNumber(field('price').value),
+      price: Calc.parsePrice(field('price').value),
     });
     $('#trip-result').textContent = result
       ? 'Combustível: ' + num(result.liters) + ' litros\nTotal: ' + money(result.total) +
@@ -165,12 +166,26 @@
   function renderUnitPrice() {
     const liters = Calc.parseNumber(form.elements.liters.value);
     const total = Calc.parseNumber(form.elements.total.value);
-    $('#unit-price').textContent = liters > 0 && total > 0 ? 'Preço por litro: ' + money(total / liters) : '';
+    const show = !form.elements.price.value.trim() && liters > 0 && total > 0;
+    $('#unit-price').textContent = show ? 'Preço por litro: ' + money(total / liters) : '';
+  }
+
+  function fillLiters() {
+    const liters = Calc.litersFrom(
+      Calc.parseNumber(form.elements.total.value), Calc.parsePrice(form.elements.price.value));
+    if (liters !== null) {
+      form.elements.liters.value = plain(liters);
+      litersAuto = true;
+    } else if (litersAuto) {
+      form.elements.liters.value = '';
+      litersAuto = false;
+    }
   }
 
   function resetForm() {
     editing = null;
     dateEdited = false;
+    litersAuto = false;
     form.reset();
     form.elements.date.value = today();
     $('#form-title').textContent = 'Novo abastecimento';
@@ -193,7 +208,10 @@
   }
 
   form.addEventListener('input', event => {
-    if (event.target.name === 'date') dateEdited = event.target.value !== '';
+    const { name } = event.target;
+    if (name === 'date') dateEdited = event.target.value !== '';
+    if (name === 'liters') litersAuto = false;
+    if (name === 'total' || name === 'price') fillLiters();
     renderUnitPrice();
   });
   // Página deixada aberta de um dia para o outro (comum no celular).

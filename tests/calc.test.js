@@ -70,3 +70,14 @@ test('recusa data no futuro quando o dia de hoje é informado', () => {
   assert.deepEqual(C.validateFill(f('2026-12-17', 1600, 30, 180), base, '2026-12-17'), []);
   assert.deepEqual(C.validateFill(futuro, base), []);
 });
+test('litros a partir do valor pago e do preço do litro', () => {
+  assert.equal(C.litersFrom(240, 6), 40);
+  assert.equal(C.litersFrom(100, 5.89), 16.978);
+  assert.equal(C.litersFrom(100, 0), null);
+  assert.equal(C.litersFrom(NaN, 6), null);
+});
+test('preço do litro aceita ponto como decimal', () => {
+  assert.equal(C.parsePrice('5,899'), 5.899);
+  assert.equal(C.parsePrice('5.899'), 5.899);
+  assert.ok(Number.isNaN(C.parsePrice('')));
+});

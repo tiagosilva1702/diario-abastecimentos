@@ -48,8 +48,9 @@
         <label>Combustível
           <select name="fuel"><option value="gasolina">Gasolina</option><option value="etanol">Etanol</option></select>
         </label>
-        <label>Litros<input name="liters" inputmode="decimal"></label>
-        <label>Valor total (R$)<input name="total" inputmode="decimal"></label>
+        <label>Valor pago (R$)<input name="total" inputmode="decimal"></label>
+        <label>Preço do litro no dia (R$/l)<input name="price" inputmode="decimal"></label>
+        <label>Litros<input name="liters" inputmode="decimal" placeholder="calculado pelo preço"></label>
         <p id="unit-price" class="hint"></p>
         <label class="check"><input type="checkbox" name="full" checked> Enchi o tanque</label>
         <ul id="form-errors" class="errors" role="alert"></ul>

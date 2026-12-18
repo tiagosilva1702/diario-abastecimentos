@@ -31,10 +31,10 @@ test('resumo', () => {
   assert.deepEqual(C.summary(base, '2026-12-17'), { monthSpend: 240, kmPerLiter: 10, costPerKm: 0.6 });
   assert.deepEqual(C.summary([base[0]], '2026-12-17'), { monthSpend: 0, kmPerLiter: null, costPerKm: null });
 });
-test('12 meses', () => {
+test('6 meses', () => {
   const m = C.monthlySpend(base, '2026-12-17');
-  assert.equal(m.length, 12);
-  assert.deepEqual(m[0], { month: '2026-01', total: 0 });
+  assert.equal(m.length, 6);
+  assert.deepEqual(m[0], { month: '2026-07', total: 0 });
   assert.deepEqual(m.slice(-2), [{ month: '2026-11', total: 300 }, { month: '2026-12', total: 240 }]);
 });
 test('combustível é o que estava no tanque', () => {

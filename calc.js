@@ -100,8 +100,8 @@
 
   function monthlySpend(fills, todayISO) {
     const [year, month] = todayISO.split('-').map(Number);
-    return Array.from({ length: 12 }, (_, i) => {
-      const d = new Date(Date.UTC(year, month - 12 + i, 1));
+    return Array.from({ length: 6 }, (_, i) => {
+      const d = new Date(Date.UTC(year, month - 6 + i, 1));
       const key = d.toISOString().slice(0, 7);
       return { month: key, total: spendIn(fills, key) };
     });

@@ -5,7 +5,7 @@ Saber quanto se gasta de verdade com combustível, a partir dos abastecimentos r
 
 ## O que o app faz
 - **Registrar abastecimento:** data, quilometragem do painel, combustível (gasolina ou etanol), litros, valor total e se encheu o tanque. O preço por litro é calculado.
-- **Resumo:** gasto do mês, consumo médio (km/l), custo por km e gráfico de gasto dos últimos 12 meses.
+- **Resumo:** gasto do mês, consumo médio (km/l), custo por km e gráfico de gasto dos últimos 6 meses.
 - **Etanol ou gasolina:** compara o custo por km de cada um no seu carro. Com o preço do dia digitado, indica qual compensa.
 - **Calculadora de viagem:** distância, ida ou ida e volta, número de pessoas e pedágio. Usa o consumo medido, que pode ser ajustado.
 - **Histórico:** lista com editar e excluir.

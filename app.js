@@ -22,7 +22,6 @@
   let editing = null;
   let consumptionEdited = false;
   let dateEdited = false; // enquanto for falso, a data acompanha o dia de hoje
-  let litersAuto = false; // o campo Litros foi preenchido pelo cálculo
 
   const form = $('#fill-form');
   const trip = $('#trip-form');
@@ -163,35 +162,20 @@
     renderList();
   }
 
-  function renderUnitPrice() {
-    const liters = Calc.parseNumber(form.elements.liters.value);
-    const total = Calc.parseNumber(form.elements.total.value);
-    const show = !form.elements.price.value.trim() && liters > 0 && total > 0;
-    $('#unit-price').textContent = show ? 'Preço por litro: ' + money(total / liters) : '';
-  }
-
   function fillLiters() {
     const liters = Calc.litersFrom(
       Calc.parseNumber(form.elements.total.value), Calc.parsePrice(form.elements.price.value));
-    if (liters !== null) {
-      form.elements.liters.value = plain(liters);
-      litersAuto = true;
-    } else if (litersAuto) {
-      form.elements.liters.value = '';
-      litersAuto = false;
-    }
+    form.elements.liters.value = liters === null ? '' : plain(liters);
   }
 
   function resetForm() {
     editing = null;
     dateEdited = false;
-    litersAuto = false;
     form.reset();
     form.elements.date.value = today();
     $('#form-title').textContent = 'Novo abastecimento';
     $('#cancel-edit').hidden = true;
     $('#form-errors').replaceChildren();
-    renderUnitPrice();
   }
 
   function startEdit(fill) {
@@ -200,9 +184,10 @@
     for (const name of ['date', 'fuel']) form.elements[name].value = fill[name];
     for (const name of ['odometer', 'liters', 'total']) form.elements[name].value = plain(fill[name]);
     form.elements.full.checked = fill.full;
+    // O preço não é guardado: é recuperado do valor pago e dos litros.
+    form.elements.price.value = plain(Math.round((fill.total / fill.liters) * 1000) / 1000);
     $('#form-title').textContent = 'Editar abastecimento';
     $('#cancel-edit').hidden = false;
-    renderUnitPrice();
     say('');
     show('abastecer');
   }
@@ -210,9 +195,7 @@
   form.addEventListener('input', event => {
     const { name } = event.target;
     if (name === 'date') dateEdited = event.target.value !== '';
-    if (name === 'liters') litersAuto = false;
     if (name === 'total' || name === 'price') fillLiters();
-    renderUnitPrice();
   });
   // Página deixada aberta de um dia para o outro (comum no celular).
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshDate(); });
@@ -228,7 +211,9 @@
       total: Calc.parseNumber(value('total')),
       full: form.elements.full.checked,
     };
-    const errors = Calc.validateFill(fill, fills, today());
+    const errors = Calc.validateFill(fill, fills, today()).map(message =>
+      // Litros é calculado: o que a pessoa precisa preencher é o preço.
+      message.startsWith('Os litros') ? 'Informe o preço do litro para calcular os litros.' : message);
     $('#form-errors').replaceChildren(...errors.map(e => element('li', e)));
     if (errors.length) return;
     const next = [...fills.filter(f => f.id !== fill.id), fill];

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diário de abastecimentos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><h1>Diário de abastecimentos</h1></header>
+  <nav>
+    <button type="button" data-tab="resumo">Resumo</button>
+    <button type="button" data-tab="abastecer">Abastecer</button>
+    <button type="button" data-tab="viagem">Viagem</button>
+    <button type="button" data-tab="historico">Histórico</button>
+  </nav>
+  <main>
+    <div id="load-error" class="alert" hidden>
+      <p></p>
+      <button type="button" id="start-over">Começar do zero</button>
+      <button type="button" data-import>Importar cópia</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+
+    <section id="resumo">
+      <div class="cards">
+        <div class="card"><span>Gasto no mês</span><strong id="month-spend"></strong></div>
+        <div class="card"><span>Consumo médio</span><strong id="km-l"></strong></div>
+        <div class="card"><span>Custo por km</span><strong id="cost-km"></strong></div>
+      </div>
+      <p id="no-consumption" class="hint">Ainda não há consumo calculado: registre dois abastecimentos com o tanque cheio.</p>
+      <h2>Gasto nos últimos 12 meses</h2>
+      <ul id="chart" class="chart"></ul>
+      <h2>Etanol ou gasolina?</h2>
+      <p id="fuel-stats"></p>
+      <div class="row">
+        <label>Preço da gasolina hoje (R$/l)<input id="price-gas" inputmode="decimal"></label>
+        <label>Preço do etanol hoje (R$/l)<input id="price-eth" inputmode="decimal"></label>
+      </div>
+      <p id="best-fuel" class="result"></p>
+    </section>
+
+    <section id="abastecer">
+      <h2 id="form-title">Novo abastecimento</h2>
+      <form id="fill-form" novalidate>
+        <label>Data<input type="date" name="date"></label>
+        <label>Quilometragem do painel<input name="odometer" inputmode="numeric"></label>
+        <label>Combustível
+          <select name="fuel"><option value="gasolina">Gasolina</option><option value="etanol">Etanol</option></select>
+        </label>
+        <label>Litros<input name="liters" inputmode="decimal"></label>
+        <label>Valor total (R$)<input name="total" inputmode="decimal"></label>
+        <p id="unit-price" class="hint"></p>
+        <label class="check"><input type="checkbox" name="full" checked> Enchi o tanque</label>
+        <ul id="form-errors" class="errors" role="alert"></ul>
+        <button type="submit" class="primary">Salvar</button>
+        <button type="button" id="cancel-edit" hidden>Cancelar edição</button>
+      </form>
+    </section>
+
+    <section id="viagem">
+      <h2>Quanto custa a viagem?</h2>
+      <form id="trip-form" novalidate>
+        <label>Distância só de ida (km)<input name="km" inputmode="decimal"></label>
+        <label class="check"><input type="checkbox" name="roundTrip"> Ida e volta</label>
+        <label>Pessoas<input name="people" inputmode="numeric" value="1"></label>
+        <label>Pedágio total (R$)<input name="toll" inputmode="decimal" placeholder="0"></label>
+        <label>Consumo do carro (km/l)<input name="kmPerLiter" inputmode="decimal"></label>
+        <label>Preço do litro (R$)<input name="price" inputmode="decimal"></label>
+      </form>
+      <p id="trip-result" class="result"></p>
+    </section>
+
+    <section id="historico">
+      <h2>Histórico</h2>
+      <ul id="list" class="list"></ul>
+      <div class="row">
+        <button type="button" id="export">Exportar cópia</button>
+        <button type="button" data-import>Importar cópia</button>
+      </div>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </section>
+  </main>
+  <script src="calc.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
